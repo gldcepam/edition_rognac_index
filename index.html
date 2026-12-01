@@ -1,0 +1,704 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registre paroissial de décès de Rognac (1719-1720), fol. 9r (17 septembre – 2 octobre 1720) : édition numérique</title>
+    <style>
+        :root {
+            --primary: #8b2635;
+            --secondary: #2a5d67;
+            --bg: #f8f7f4;
+            --card: #ffffff;
+            --text: #222222;
+            --muted: #555555;
+            --border: #dddddd;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 2rem;
+        }
+        header, footer, .index-section {
+            max-width: 1360px;
+            margin: 0 auto 1.5rem auto;
+        }
+        header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 1.2rem;
+        }
+        h1 {
+            font-size: 1.55rem;
+            color: var(--primary);
+            margin: 0 0 0.5rem 0;
+        }
+        .meta-source {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.6rem;
+        }
+        .meta-projet {
+            background: #f0eee9;
+            border-left: 3px solid var(--secondary);
+            padding: 0.75rem 1rem;
+            font-size: 0.88rem;
+            color: #333;
+            margin-top: 0.8rem;
+        }
+        .toolbar {
+            max-width: 1360px;
+            margin: 0 auto 1.5rem auto;
+            background: var(--card);
+            padding: 0.8rem 1.2rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.88rem;
+        }
+        .toolbar-group {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        button, .nav-link {
+            background: #f0eee9;
+            border: 1px solid #ccc;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.15s ease;
+        }
+        button:hover, .nav-link:hover { background: #e4e0d8; }
+        button.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1360px;
+            margin: 0 auto 2.5rem auto;
+        }
+        .container.single-diplo { grid-template-columns: 1fr; max-width: 850px; }
+        .container.single-diplo .modernisee { display: none; }
+        .container.single-mod { grid-template-columns: 1fr; max-width: 850px; }
+        .container.single-mod .diplomatique { display: none; }
+
+        .colonne {
+            background: var(--card);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .colonne h2, .index-col h2 {
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            color: #333;
+        }
+        .folio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0eee9;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--primary);
+        }
+        .acte {
+            margin-bottom: 1.4rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px dashed #e0e0e0;
+            scroll-margin-top: 1.5rem;
+        }
+        .acte:target, .index-item:target {
+            background-color: #fff8e6;
+            padding: 0.6rem;
+            border-radius: 4px;
+        }
+        .acte.hidden { display: none !important; }
+
+        .diplomatique .acte {
+            display: grid;
+            grid-template-columns: 3fr 1.1fr;
+            gap: 1rem;
+        }
+        .marge {
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-left: 2px solid #ccc;
+            padding-left: 0.75rem;
+        }
+        .abbr {
+            border-bottom: 1px dotted var(--primary);
+            cursor: help;
+            background-color: #fdf6f6;
+        }
+
+        .modernisee .acte-titre {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge-peste {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 0.12rem 0.45rem;
+            border-radius: 3px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .badge-lieu {
+            display: inline-block;
+            background: #eef4f5;
+            color: var(--secondary);
+            border: 1px solid #c5dce0;
+            font-size: 0.72rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+        a.persName { font-weight: 600; color: #111; text-decoration: none; border-bottom: 1px dotted #666; }
+        a.persName:hover { background: #f0eee9; }
+        a.placeName { font-style: italic; color: var(--secondary); text-decoration: none; border-bottom: 1px dotted var(--secondary); }
+        a.placeName:hover { background: #eef4f5; }
+        .signed { font-style: italic; }
+
+        /* Section des Index */
+        .index-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .index-col {
+            background: var(--card);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .index-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .index-item {
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed #e5e5e5;
+            scroll-margin-top: 1.5rem;
+        }
+        .index-head {
+            font-weight: bold;
+            color: #111;
+        }
+        .index-col.lieux .index-head {
+            color: var(--secondary);
+        }
+        .index-note {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin: 0.2rem 0 0.35rem 0;
+        }
+        .occ-links {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+        }
+        .occ-links a {
+            display: inline-block;
+            background: #f0eee9;
+            color: var(--primary);
+            padding: 0.1rem 0.45rem;
+            border-radius: 3px;
+            text-decoration: none;
+            margin-right: 0.3rem;
+            border: 1px solid #dcd8ce;
+        }
+        .occ-links a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ccc;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        @media (max-width: 960px) {
+            .container, .index-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Registre paroissial de décès de Rognac (1719-1720), fol. 9r (17 septembre – 2 octobre 1720) : édition numérique</h1>
+    <div class="meta-source">
+        <strong>Source archivistique :</strong> Archives départementales des Bouches-du-Rhône — Registres paroissiaux de la commune de Rognac, cote <strong>202 E 247-6</strong> (12 folios ; <strong>Folio 9r</strong>).
+    </div>
+    <div class="meta-projet">
+        <strong>Contexte scientifique :</strong> L'édition électronique des registres de décès de 1720 des communes du pourtour de l'étang de Berre s'inscrit dans un projet d'étude de l'INED (Institut National d'Études Démographiques) sur l'extension de la peste de Marseille à cet espace géographique : déterminer quand les premiers décès clairement identifiés comme liés à la peste sont survenus, dans quelle commune en premier, et comment et avec quelle rapidité l'épidémie s'est répandue de commune à commune autour de l'étang de Berre. Ce travail d'encodage entre dans le cadre d'un cours du Master CCS de l'Université Côte d'Azur.
+    </div>
+</header>
+
+<div class="toolbar">
+    <div class="toolbar-group">
+        <strong>Affichage :</strong>
+        <button id="btn-both" class="active" onclick="setView('both')">Vue parallèle (2 états)</button>
+        <button id="btn-diplo" onclick="setView('single-diplo')">Semi-diplomatique seule</button>
+        <button id="btn-mod" onclick="setView('single-mod')">Critique modernisée seule</button>
+    </div>
+    <div class="toolbar-group">
+        <strong>Filtre (<code>@ana</code>) :</strong>
+        <button id="btn-all" class="active" onclick="filterActes('all')">Tous (9)</button>
+        <button id="btn-peste" onclick="filterActes('peste')">Peste (5)</button>
+        <a href="#index-personnes" class="nav-link">↓ Index Personnes (14)</a>
+        <a href="#index-lieux" class="nav-link">↓ Index Lieux (6)</a>
+    </div>
+</div>
+
+<main id="main-grid" class="container">
+
+    <!-- COLONNE 1 : ÉDITION SEMI-DIPLOMATIQUE -->
+    <section class="colonne diplomatique">
+        <h2>1. Édition semi-diplomatique (fol. 9r)</h2>
+        <div class="folio-header">
+            <span>1 /<br><em>Tempus</em></span>
+            <span><strong>[GEN(ERALITÉ) D'AIX]</strong></span>
+            <span>2 /<br><em>pestilentie.</em></span>
+        </div>
+
+        <!-- Acte 1 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an mil sept cent vingt et le /<br>
+                dix sept septembre est decedé Jean /<br>
+                Goyran dit Seignor âgé d'environ trente ans /<br>
+                et a eté enseveli dans le cimetiere de cette /<br>
+                paroisse. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Jean /<br>Goyran /<br>dit Seignor
+            </aside>
+        </article>
+
+        <!-- Acte 2 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an que dessus et le dix neuf septembre est dece /<br>
+                dé Joseph Perin âgé de six mois et a eté enseveli /<br>
+                dans sa vigne près du puis. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Joseph /<br>Perin
+            </aside>
+        </article>
+
+        <!-- Acte 3 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an que dessus et le vingt deux septembre morte /<br>
+                Marie Perin âgée de trois ans sept mois et cinq /<br>
+                jours et a eté ensevelie dans la même vigne. /<br>
+                <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Morte /<br>Marie /<br>Perin
+            </aside>
+        </article>
+
+        <!-- Acte 4 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an que dessus et le vingt quatre septembre est /<br>
+                decedée et a eté ensevelie dans le cimetiere de /<br>
+                cette paroisse Marie Rose Reynaud fille de /<br>
+                <span class="abbr" title="Développement : Sieur">Sr</span> Joseph Reynaud <span class="abbr" title="Développement : maître">me</span> chirurgien âgée de seize /<br>
+                mois. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Morte /<br>Marie /<br>Rose /<br>Reynaud
+            </aside>
+        </article>
+
+        <!-- Acte 5 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le vingt six septembre est decedé /<br>
+                du mal contagieux Joseph Goyran Caballon dit /<br>
+                Job âgé d'environ trente ans et a eté enseveli dans /<br>
+                sa vigne près du puis. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Joseph /<br>Goyran /<br>dit Job
+            </aside>
+        </article>
+
+        <!-- Acte 6 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le vingt huit septembre est dece /<br>
+                dé du mal contagieux Jacques Perin après avoir /<br>
+                reçu les sacremens de l'Eglise âgé d'environ /<br>
+                quarante cinq ans, et a eté enseveli dans sa /<br>
+                vigne près du puis. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Jacques /<br>Perin
+            </aside>
+        </article>
+
+        <!-- Acte 7 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le trente septembre morte Ca /<br>
+                therine Barbe dite Cucuronde épouse de Joseph /<br>
+                Leirand Camus âgée de <span class="abbr" title="Développement : cinquante">cinqte</span> cinq ans après avoir /<br>
+                reçu les sacremens de l'Eglise et a eté ensevelie dans /<br>
+                la vigne au dessus de la glaciere. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Morte /<br>Catherine /<br>Barbe
+            </aside>
+        </article>
+
+        <!-- Acte 8 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an et jour que dessus est decedé du mal conta /<br>
+                gieux Antoine Veran âgé de <span class="abbr" title="Développement : cinquante">cinqte</span> ans après avoir /<br>
+                reçu les sacremens de l'Eglise et a eté enseveli /<br>
+                dans le ferrage allans a Fauconniere. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Antoine /<br>Veran
+            </aside>
+        </article>
+
+        <!-- Acte 9 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le deux octobre est decedé du /<br>
+                mal contagieux Esprit André Goyran fils de Joseph dit /<br>
+                Quiden âgé de cinq ans quatre mois et a eté enseveli dans /<br>
+                la terre de <span class="abbr" title="Développement : Monsieur">M</span> l'abbé de Thomassin au dessus des /<br>
+                Jassels de Goyrans. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Esprit /<br>André /<br>Goyran
+            </aside>
+        </article>
+    </section>
+
+    <!-- COLONNE 2 : ÉDITION CRITIQUE MODERNISÉE -->
+    <section class="colonne modernisee">
+        <h2>2. Édition critique modernisée (fol. 9r)</h2>
+        <div class="folio-header">
+            <span>En-tête : <em>Tempus pestilentie</em> (« Temps de peste »)</span>
+            <span>Papier timbré : Généralité d'Aix</span>
+        </div>
+
+        <!-- Acte 1 -->
+        <article id="mod_acte_1720_09_17" class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 1 — 1720-09-17
+                <span class="badge-lieu">Cimetière paroissial</span>
+            </div>
+            <div class="corps">
+                L'an mil sept cent vingt et le dix sept septembre est décédé <a href="#goyran_jean" class="persName">Jean Goyran dit Seignor</a> âgé d'environ trente ans et a été enseveli dans le <a href="#lieu_cimetiere_rognac" class="placeName">cimetiere de cette paroisse</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 2 -->
+        <article id="mod_acte_1720_09_19" class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 2 — 1720-09-19
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le dix neuf septembre est décédé <a href="#perin_joseph" class="persName">Joseph Perin</a> âgé de six mois et a été enseveli dans sa <a href="#lieu_vigne_perin" class="placeName">vigne près du puits</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 3 -->
+        <article id="mod_acte_1720_09_22" class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 3 — 1720-09-22
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt deux septembre morte <a href="#perin_marie" class="persName">Marie Perin</a> âgée de trois ans sept mois et cinq jours et a été ensevelie dans la même <a href="#lieu_vigne_perin" class="placeName">vigne</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 4 -->
+        <article id="mod_acte_1720_09_24" class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 4 — 1720-09-24
+                <span class="badge-lieu">Cimetière paroissial</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt quatre septembre est décédée et a été ensevelie dans le <a href="#lieu_cimetiere_rognac" class="placeName">cimetiere de cette paroisse</a> <a href="#reynaud_marie_rose" class="persName">Marie Rose Reynaud</a> fille de <a href="#reynaud_joseph" class="persName">Sieur Joseph Reynaud maître chirurgien</a> âgée de seize mois. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 5 -->
+        <article id="mod_acte_1720_09_26" class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 5 — 1720-09-26
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt six septembre est décédé du mal contagieux <a href="#goyran_joseph_job" class="persName">Joseph Goyran Caballon dit Job</a> âgé d'environ trente ans et a été enseveli dans sa <a href="#lieu_vigne_goyran" class="placeName">vigne près du puits</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 6 -->
+        <article id="mod_acte_1720_09_28" class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 6 — 1720-09-28
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt huit septembre est décédé du mal contagieux <a href="#perin_jacques" class="persName">Jacques Perin</a> après avoir reçu les sacremens de l'Eglise âgé d'environ quarante cinq ans, et a été enseveli dans sa <a href="#lieu_vigne_perin" class="placeName">vigne près du puits</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 7 -->
+        <article id="mod_acte_1720_09_30_a" class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 7 — 1720-09-30
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le trente septembre morte <a href="#barbe_catherine" class="persName">Catherine Barbe dite Cucuronde</a> épouse de <a href="#leirand_joseph" class="persName">Joseph Leirand Camus</a> âgée de cinquante cinq ans après avoir reçu les sacremens de l'Eglise et a été ensevelie dans la <a href="#lieu_glaciere" class="placeName">vigne au dessus de la glaciere</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 8 -->
+        <article id="mod_acte_1720_09_30_b" class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 8 — 1720-09-30
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an et jour que dessus est décédé du mal contagieux <a href="#veran_antoine" class="persName">Antoine Veran</a> âgé de cinquante ans après avoir reçu les sacremens de l'Eglise et a été enseveli dans le <a href="#lieu_fauconniere" class="placeName">ferrage allans a Fauconniere</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+
+        <!-- Acte 9 -->
+        <article id="mod_acte_1720_10_02" class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 9 — 1720-10-02
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le deux octobre est décédé du mal contagieux <a href="#goyran_esprit_andre" class="persName">Esprit André Goyran</a> fils de <a href="#goyran_joseph_quiden" class="persName">Joseph dit Quiden</a> âgé de cinq ans quatre mois et a été enseveli dans la <a href="#lieu_jassels_goyrans" class="placeName">terre de <a href="#thomassin_abbe" class="persName">Monsieur l'abbé de Thomassin</a> au dessus des Jassels de Goyrans</a>. <span class="signed"><a href="#cure_aubert" class="persName">Aubert, curé</a></span>.
+            </div>
+        </article>
+    </section>
+
+</main>
+
+<!-- SECTION DES INDEX PROSOPOGRAPHIQUE ET TOPONYMIQUE -->
+<section class="index-section">
+    <!-- Index des personnes -->
+    <div id="index-personnes" class="index-col personnes">
+        <h2>Index des personnes (<code>&lt;listPerson&gt;</code>)</h2>
+        <ul class="index-list">
+            <li id="cure_aubert" class="index-item">
+                <div class="index-head">Aubert, prieur-curé de Rognac</div>
+                <div class="index-note">Desservant de la paroisse Saint-Jacques de Rognac, rédacteur et signataire des actes.</div>
+                <div class="occ-links"><strong>Occurrences : </strong>
+                    <a href="#mod_acte_1720_09_17">Acte 1</a>
+                    <a href="#mod_acte_1720_09_19">Acte 2</a>
+                    <a href="#mod_acte_1720_09_22">Acte 3</a>
+                    <a href="#mod_acte_1720_09_24">Acte 4</a>
+                    <a href="#mod_acte_1720_09_26">Acte 5</a>
+                    <a href="#mod_acte_1720_09_28">Acte 6</a>
+                    <a href="#mod_acte_1720_09_30_a">Acte 7</a>
+                    <a href="#mod_acte_1720_09_30_b">Acte 8</a>
+                    <a href="#mod_acte_1720_10_02">Acte 9</a>
+                </div>
+            </li>
+            <li id="barbe_catherine" class="index-item">
+                <div class="index-head">Barbe, Catherine (dite Cucuronde)</div>
+                <div class="index-note">Décédée de la peste à l'âge d'environ 55 ans, épouse de Joseph Leirand Camus.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_30_a">Acte 7</a></div>
+            </li>
+            <li id="goyran_esprit_andre" class="index-item">
+                <div class="index-head">Goyran, Esprit André</div>
+                <div class="index-note">Décédé de la peste à l'âge de 5 ans et 4 mois, fils de Joseph Goyran dit Quiden.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_10_02">Acte 9</a></div>
+            </li>
+            <li id="goyran_jean" class="index-item">
+                <div class="index-head">Goyran, Jean (dit Seignor)</div>
+                <div class="index-note">Décédé à l'âge d'environ 30 ans, inhumé au cimetière paroissial.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_17">Acte 1</a></div>
+            </li>
+            <li id="goyran_joseph_job" class="index-item">
+                <div class="index-head">Goyran, Joseph (Caballon dit Job)</div>
+                <div class="index-note">Premier décès explicitement attribué au « mal contagieux » sur le folio, âgé d'environ 30 ans.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_26">Acte 5</a></div>
+            </li>
+            <li id="goyran_joseph_quiden" class="index-item">
+                <div class="index-head">Goyran, Joseph (dit Quiden)</div>
+                <div class="index-note">Père du jeune Esprit André Goyran.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_10_02">Acte 9</a></div>
+            </li>
+            <li id="leirand_joseph" class="index-item">
+                <div class="index-head">Leirand, Joseph (Camus)</div>
+                <div class="index-note">Époux de Catherine Barbe dite Cucuronde.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_30_a">Acte 7</a></div>
+            </li>
+            <li id="perin_jacques" class="index-item">
+                <div class="index-head">Perin, Jacques</div>
+                <div class="index-note">Décédé de la peste à l'âge d'environ 45 ans, inhumé dans sa vigne près du puits.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_28">Acte 6</a></div>
+            </li>
+            <li id="perin_joseph" class="index-item">
+                <div class="index-head">Perin, Joseph</div>
+                <div class="index-note">Nourrisson décédé à l'âge de 6 mois, inhumé dans la vigne près du puits.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_19">Acte 2</a></div>
+            </li>
+            <li id="perin_marie" class="index-item">
+                <div class="index-head">Perin, Marie</div>
+                <div class="index-note">Enfant décédée à l'âge de 3 ans, 7 mois et 5 jours, inhumée dans la même vigne que Joseph Perin.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_22">Acte 3</a></div>
+            </li>
+            <li id="reynaud_joseph" class="index-item">
+                <div class="index-head">Reynaud, Joseph (Sieur, maître chirurgien)</div>
+                <div class="index-note">Maître chirurgien à Rognac, père de Marie Rose Reynaud.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_24">Acte 4</a></div>
+            </li>
+            <li id="reynaud_marie_rose" class="index-item">
+                <div class="index-head">Reynaud, Marie Rose</div>
+                <div class="index-note">Enfant décédée à l'âge de 16 mois, fille du chirurgien Joseph Reynaud, inhumée au cimetière.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_24">Acte 4</a></div>
+            </li>
+            <li id="thomassin_abbe" class="index-item">
+                <div class="index-head">Thomassin, Monsieur l'abbé de</div>
+                <div class="index-note">Ecclésiastique issu de la famille parlementaire aixoise des Thomassin, propriétaire d'une terre au-dessus des Jassels de Goyrans.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_10_02">Acte 9</a></div>
+            </li>
+            <li id="veran_antoine" class="index-item">
+                <div class="index-head">Veran, Antoine</div>
+                <div class="index-note">Décédé de la peste à l'âge de 50 ans, inhumé dans le ferrage allant à Fauconnière.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_30_b">Acte 8</a></div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Index des lieux -->
+    <div id="index-lieux" class="index-col lieux">
+        <h2>Index des lieux (<code>&lt;listPlace&gt;</code>)</h2>
+        <ul class="index-list">
+            <li id="lieu_cimetiere_rognac" class="index-item">
+                <div class="index-head">Cimetière paroissial de Rognac</div>
+                <div class="index-note">Cimetière ordinaire de la paroisse, utilisé pour les inhumations des 17 et 24 septembre 1720 avant la généralisation des sépultures rurales d'urgence.</div>
+                <div class="occ-links"><strong>Occurrences : </strong>
+                    <a href="#mod_acte_1720_09_17">Acte 1</a>
+                    <a href="#mod_acte_1720_09_24">Acte 4</a>
+                </div>
+            </li>
+            <li id="lieu_fauconniere" class="index-item">
+                <div class="index-head">Fauconnière (ferrage allant à Fauconnière)</div>
+                <div class="index-note">Quartier rural et hameau au nord-est de Rognac, en direction de Velaux ; lieu d'inhumation d'Antoine Veran.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_30_b">Acte 8</a></div>
+            </li>
+            <li id="lieu_glaciere" class="index-item">
+                <div class="index-head">Glacière (vigne au-dessus de la glacière)</div>
+                <div class="index-note">Parcelle viticole située à proximité de la glacière du terroir de Rognac ; lieu d'inhumation de Catherine Barbe.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_30_a">Acte 7</a></div>
+            </li>
+            <li id="lieu_jassels_goyrans" class="index-item">
+                <div class="index-head">Jassels de Goyrans (terre de M. l'abbé de Thomassin)</div>
+                <div class="index-note">Quartier rural de Goyrans (bergeries / jasses) sur le plateau de Rognac ; lieu d'inhumation d'Esprit André Goyran.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_10_02">Acte 9</a></div>
+            </li>
+            <li id="lieu_vigne_goyran" class="index-item">
+                <div class="index-head">Vigne près du puits (propriété Goyran)</div>
+                <div class="index-note">Propriété viticole de Joseph Goyran Caballon dit Job, où il est inhumé le 26 septembre 1720.</div>
+                <div class="occ-links"><strong>Occurrences : </strong><a href="#mod_acte_1720_09_26">Acte 5</a></div>
+            </li>
+            <li id="lieu_vigne_perin" class="index-item">
+                <div class="index-head">Vigne près du puits (propriété Perin)</div>
+                <div class="index-note">Propriété viticole de la famille Perin servant de lieu d'inhumation familiale les 19, 22 et 28 septembre 1720.</div>
+                <div class="occ-links"><strong>Occurrences : </strong>
+                    <a href="#mod_acte_1720_09_19">Acte 2</a>
+                    <a href="#mod_acte_1720_09_22">Acte 3</a>
+                    <a href="#mod_acte_1720_09_28">Acte 6</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    <p>
+        <strong>Responsabilité éditoriale :</strong>
+        Encodage XML-TEI réalisé dans le cadre du cours du Master CCS (Université Côte d'Azur) : <em>[Nom de l'étudiant/e de Master 1 CCS]</em>.
+        Direction scientifique et pédagogique : <em>Gaëlle Le Dantec</em>.
+    </p>
+    <p>
+        <strong>Droits et reproduction :</strong>
+        Pour les droits de diffusion et de reproduction, contacter : Gaëlle Le Dantec, CEPAM, UMR 7264, 24 avenue des Diables Bleus, 06300 Nice.
+    </p>
+</footer>
+
+<script>
+    function setView(mode) {
+        const grid = document.getElementById('main-grid');
+        grid.className = 'container';
+        if (mode !== 'both') grid.classList.add(mode);
+
+        document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+        document.getElementById('btn-diplo').classList.toggle('active', mode === 'single-diplo');
+        document.getElementById('btn-mod').classList.toggle('active', mode === 'single-mod');
+    }
+
+    function filterActes(filter) {
+        const actes = document.querySelectorAll('.acte');
+        actes.forEach(acte => {
+            if (filter === 'all') {
+                acte.classList.remove('hidden');
+            } else {
+                acte.classList.toggle('hidden', acte.dataset.ana !== filter);
+            }
+        });
+        document.getElementById('btn-all').classList.toggle('active', filter === 'all');
+        document.getElementById('btn-peste').classList.toggle('active', filter === 'peste');
+    }
+</script>
+
+</body>
+</html>

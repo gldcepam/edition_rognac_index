@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Registre paroissial de décès de Rognac (1719-1720), fol. 9r (17 septembre – 2 octobre 1720) : édition numérique</title>
+        <respStmt>
+          <resp>Encodage XML-TEI réalisé dans le cadre du cours du Master CCS (<orgName>Université Côte d'Azur</orgName>)</resp>
+          <name>[Nom de l'étudiant/e de Master 1 CCS]</name>
+        </respStmt>
+        <respStmt>
+          <resp>Direction scientifique et pédagogique</resp>
+          <persName>Gaëlle Le Dantec</persName>
+        </respStmt>
+      </titleStmt>
+
+      <publicationStmt>
+        <publisher>
+          <orgName>Master CCS – Université Côte d'Azur</orgName>
+        </publisher>
+        <pubPlace>Nice</pubPlace>
+        <date when="2026">2026</date>
+        <availability status="restricted">
+          <p>Pour les droits de diffusion et de reproduction, contacter :
+            <persName>Gaëlle Le Dantec</persName>,
+            <orgName>CEPAM, UMR 7264</orgName>,
+            <address>
+              <street>24 avenue des Diables Bleus</street>,
+              <postCode>06300</postCode>
+              <settlement>Nice</settlement>
+            </address>.
+          </p>
+        </availability>
+      </publicationStmt>
+
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>France</country>
+            <settlement>Marseille</settlement>
+            <repository>Archives départementales des Bouches-du-Rhône</repository>
+            <collection>Registres paroissiaux de la commune de Rognac</collection>
+            <idno>202 E 247-6</idno>
+          </msIdentifier>
+          <msContents>
+            <summary>Registre paroissial de décès de la commune de <placeName>Rognac</placeName> couvrant les années <date from="1719" to="1720">1719-1720</date>. Le folio <locus>9r</locus> (reproduit et encodé ici) consigne les décès survenus du <date when="1720-09-17">17 septembre</date> au <date when="1720-10-02">2 octobre 1720</date>.</summary>
+          </msContents>
+          <physDesc>
+            <objectDesc form="codex">
+              <supportDesc material="paper">
+                <support>Papier timbré de la <orgName>Généralité d'Aix</orgName> avec timbre fiscal en tête de folio.</support>
+                <extent>
+                  <measure type="folio" quantity="12">12 folios</measure>
+                </extent>
+              </supportDesc>
+            </objectDesc>
+            <handDesc>
+              <handNote xml:id="h_aubert" scribe="Aubert" medium="ink">Main du prieur-curé Aubert, encre brune.</handNote>
+            </handDesc>
+          </physDesc>
+          <history>
+            <origin>
+              <origPlace><placeName>Rognac</placeName> (commune située à une vingtaine de kilomètres au nord de <placeName>Marseille</placeName>, sur la rive orientale de l'<geogName>étang de Berre</geogName>)</origPlace>
+              <origDate from="1719" to="1720">1719-1720</origDate>
+            </origin>
+          </history>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+
+    <encodingDesc>
+      <projectDesc>
+        <p>L'édition électronique des registres de décès de 1720 des communes du pourtour de l'<geogName>étang de Berre</geogName> s'inscrit dans un projet d'étude de l'<orgName><choice><abbr>INED</abbr><expan>Institut National d'Études Démographiques</expan></choice></orgName> sur l'extension de la peste de <placeName>Marseille</placeName> à cet espace géographique : déterminer quand les premiers décès clairement identifiés comme liés à la peste sont survenus, dans quelle commune en premier, et comment et avec quelle rapidité l'épidémie s'est répandue de commune à commune autour de l'<geogName>étang de Berre</geogName>. Ce travail d'encodage entre dans le cadre d'un cours du Master CCS de l'<orgName>Université Côte d'Azur</orgName>.</p>
+      </projectDesc>
+
+      <classDecl>
+        <taxonomy xml:id="typologie_peste_1720">
+          <category xml:id="deces_ordinaire">
+            <catDesc>Décès sans mention explicite de contagion</catDesc>
+          </category>
+          <category xml:id="deces_peste">
+            <catDesc>Décès attribué au « mal contagieux » (peste de Provence de 1720)</catDesc>
+          </category>
+          <category xml:id="inhumation_cimetiere">
+            <catDesc>Inhumation dans le cimetière paroissial</catDesc>
+          </category>
+          <category xml:id="inhumation_urgence">
+            <catDesc>Inhumation d'urgence hors du cimetière (vigne, champ, propriété rurale)</catDesc>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+  </teiHeader>
+
+  <!-- RÉFÉRENTIELS PROSOPOGRAPHIQUE ET TOPONYMIQUE (<standOff>) -->
+  <standOff>
+    <listPerson type="index_personnes">
+      <person xml:id="cure_aubert" sex="M">
+        <persName><surname>Aubert</surname>, <roleName>prieur-curé de Rognac</roleName></persName>
+        <note>Desservant de la paroisse Saint-Jacques de Rognac, rédacteur et signataire des actes.</note>
+      </person>
+      <person xml:id="barbe_catherine" sex="F">
+        <persName><surname>Barbe</surname>, <forename>Catherine</forename> (<addName type="nick">dite Cucuronde</addName>)</persName>
+        <death when="1720-09-30">Décédée de la peste à l'âge d'environ 55 ans, épouse de Joseph Leirand Camus.</death>
+      </person>
+      <person xml:id="goyran_esprit_andre" sex="M">
+        <persName><surname>Goyran</surname>, <forename>Esprit</forename> <forename>André</forename></persName>
+        <death when="1720-10-02">Décédé de la peste à l'âge de 5 ans et 4 mois, fils de Joseph Goyran dit Quiden.</death>
+      </person>
+      <person xml:id="goyran_jean" sex="M">
+        <persName><surname>Goyran</surname>, <forename>Jean</forename> (<addName type="nick">dit Seignor</addName>)</persName>
+        <death when="1720-09-17">Décédé à l'âge d'environ 30 ans, inhumé au cimetière paroissial.</death>
+      </person>
+      <person xml:id="goyran_joseph_job" sex="M">
+        <persName><surname>Goyran</surname>, <forename>Joseph</forename> (<addName type="nick">Caballon dit Job</addName>)</persName>
+        <death when="1720-09-26">Premier décès explicitement attribué au « mal contagieux » sur le folio, âgé d'environ 30 ans.</death>
+      </person>
+      <person xml:id="goyran_joseph_quiden" sex="M">
+        <persName><surname>Goyran</surname>, <forename>Joseph</forename> (<addName type="nick">dit Quiden</addName>)</persName>
+        <note>Père du jeune Esprit André Goyran (acte 9).</note>
+      </person>
+      <person xml:id="leirand_joseph" sex="M">
+        <persName><surname>Leirand</surname>, <forename>Joseph</forename> (<addName type="nick">Camus</addName>)</persName>
+        <note>Époux de Catherine Barbe dite Cucuronde (acte 7).</note>
+      </person>
+      <person xml:id="perin_jacques" sex="M">
+        <persName><surname>Perin</surname>, <forename>Jacques</forename></persName>
+        <death when="1720-09-28">Décédé de la peste à l'âge d'environ 45 ans, inhumé dans sa vigne près du puits.</death>
+      </person>
+      <person xml:id="perin_joseph" sex="M">
+        <persName><surname>Perin</surname>, <forename>Joseph</forename></persName>
+        <death when="1720-09-19">Nourrisson décédé à l'âge de 6 mois, inhumé dans la vigne près du puits.</death>
+      </person>
+      <person xml:id="perin_marie" sex="F">
+        <persName><surname>Perin</surname>, <forename>Marie</forename></persName>
+        <death when="1720-09-22">Enfant décédée à l'âge de 3 ans, 7 mois et 5 jours, inhumée dans la même vigne que Joseph Perin.</death>
+      </person>
+      <person xml:id="reynaud_joseph" sex="M">
+        <persName><surname>Reynaud</surname>, <forename>Joseph</forename> (<roleName>Sieur, maître chirurgien</roleName>)</persName>
+        <note>Maître chirurgien à Rognac, père de Marie Rose Reynaud (acte 4).</note>
+      </person>
+      <person xml:id="reynaud_marie_rose" sex="F">
+        <persName><surname>Reynaud</surname>, <forename>Marie</forename> <forename>Rose</forename></persName>
+        <death when="1720-09-24">Enfant décédée à l'âge de 16 mois, fille du chirurgien Joseph Reynaud, inhumée au cimetière.</death>
+      </person>
+      <person xml:id="thomassin_abbe" sex="M">
+        <persName><surname>Thomassin</surname>, <roleName>Monsieur l'abbé de</roleName></persName>
+        <note>Ecclésiastique issu de la famille parlementaire aixoise des Thomassin, propriétaire d'une terre au-dessus des Jassels de Goyrans (acte 9).</note>
+      </person>
+      <person xml:id="veran_antoine" sex="M">
+        <persName><surname>Veran</surname>, <forename>Antoine</forename></persName>
+        <death when="1720-09-30">Décédé de la peste à l'âge de 50 ans, inhumé dans le ferrage allant à Fauconnière.</death>
+      </person>
+    </listPerson>
+
+    <listPlace type="index_lieux">
+      <place xml:id="lieu_cimetiere_rognac" type="cimetiere">
+        <placeName>Cimetière paroissial de Rognac</placeName>
+        <location><settlement>Rognac</settlement></location>
+        <desc>Cimetière ordinaire de la paroisse, utilisé pour les inhumations des 17 et 24 septembre 1720 avant la généralisation des sépultures rurales d'urgence.</desc>
+      </place>
+      <place xml:id="lieu_fauconniere" type="hameau">
+        <placeName>Fauconnière (ferrage allant à Fauconnière)</placeName>
+        <location><settlement>Rognac</settlement></location>
+        <desc>Quartier rural et hameau au nord-est de Rognac, en direction de Velaux ; lieu d'inhumation d'Antoine Veran (acte 8).</desc>
+      </place>
+      <place xml:id="lieu_glaciere" type="lieu-dit">
+        <placeName>Glacière (vigne au-dessus de la glacière)</placeName>
+        <location><settlement>Rognac</settlement></location>
+        <desc>Parcelle viticole située à proximité de la glacière du terroir de Rognac ; lieu d'inhumation de Catherine Barbe (acte 7).</desc>
+      </place>
+      <place xml:id="lieu_jassels_goyrans" type="lieu-dit">
+        <placeName>Jassels de Goyrans (terre de M. l'abbé de Thomassin)</placeName>
+        <location><settlement>Rognac</settlement></location>
+        <desc>Quartier rural de Goyrans (bergeries / jasses) sur le plateau de Rognac ; lieu d'inhumation d'Esprit André Goyran (acte 9).</desc>
+      </place>
+      <place xml:id="lieu_vigne_goyran" type="propriete_rurale">
+        <placeName>Vigne près du puits (propriété Goyran)</placeName>
+        <location><settlement>Rognac</settlement></location>
+        <desc>Propriété viticole de Joseph Goyran Caballon dit Job, où il est inhumé le 26 septembre 1720 (acte 5).</desc>
+      </place>
+      <place xml:id="lieu_vigne_perin" type="propriete_rurale">
+        <placeName>Vigne près du puits (propriété Perin)</placeName>
+        <location><settlement>Rognac</settlement></location>
+        <desc>Propriété viticole de la famille Perin servant de lieu d'inhumation familiale les 19, 22 et 28 septembre 1720 (actes 2, 3 et 6).</desc>
+      </place>
+    </listPlace>
+  </standOff>
+
+  <text>
+    <body>
+      <pb n="9r" facs="image_009a69.jpg"/>
+
+      <!-- En-tête de page et timbre fiscal -->
+      <fw type="header" place="top-left" xml:lang="la">1 <lb/>Tempus</fw>
+      <stamp type="fiscal" place="top-center">GEN(ERALITÉ) D'AIX <desc>Armoiries royales à fleur de lys, devise SOLI [DEO] IND[IVISO]</desc></stamp>
+      <fw type="header" place="top-right" xml:lang="la">2 <lb/>pestilentie.</fw>
+
+      <!-- ACTE 1 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_17" ana="#deces_ordinaire #inhumation_cimetiere">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#goyran_jean"><forename>Jean</forename>
+          <lb/><surname>Goyran</surname>
+          <lb/><addName type="nick">dit Seignor</addName></persName>
+        </note>
+        <p>
+          <lb/>L'an <date when="1720-09-17">mil sept cent vingt et le
+          <lb/>dix sept septembre</date> est <choice><orig>decedé</orig><reg>décédé</reg></choice> <persName ref="#goyran_jean"><forename>Jean</forename>
+          <lb/><surname>Goyran</surname> <addName type="nick">dit Seignor</addName></persName> âgé d'environ <measure type="age" quantity="30" unit="year">trente ans</measure>
+          <lb/>et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans le <placeName ref="#lieu_cimetiere_rognac" type="cimetiere">cimetiere de cette
+          <lb/>paroisse</placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 2 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_19" ana="#deces_ordinaire #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#perin_joseph"><forename>Joseph</forename>
+          <lb/><surname>Perin</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-19">dix neuf septembre</date> est <choice><orig>dece<lb break="no"/>dé</orig><reg>décédé</reg></choice> <persName ref="#perin_joseph"><forename>Joseph</forename> <surname>Perin</surname></persName> âgé de <measure type="age" quantity="6" unit="month">six mois</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli
+          <lb/>dans sa <placeName ref="#lieu_vigne_perin" type="lieu-dit">vigne près du <choice><orig>puis</orig><reg>puits</reg></choice></placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 3 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_22" ana="#deces_ordinaire #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Morte
+          <lb/><persName ref="#perin_marie"><forename>Marie</forename>
+          <lb/><surname>Perin</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-22">vingt deux septembre</date> morte
+          <lb/><persName ref="#perin_marie"><forename>Marie</forename> <surname>Perin</surname></persName> âgée de <measure type="age" quantity="3.6" unit="year">trois ans sept mois et cinq
+          <lb/>jours</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> ensevelie dans la même <placeName ref="#lieu_vigne_perin" type="lieu-dit">vigne</placeName>.
+          <lb/><signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 4 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_24" ana="#deces_ordinaire #inhumation_cimetiere">
+        <note type="marginal" place="margin-right">
+          <lb/>Morte
+          <lb/><persName ref="#reynaud_marie_rose"><forename>Marie</forename>
+          <lb/><forename>Rose</forename>
+          <lb/><surname>Reynaud</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-24">vingt quatre septembre</date> est
+          <lb/><choice><orig>decedée</orig><reg>décédée</reg></choice> et a <choice><orig>eté</orig><reg>été</reg></choice> ensevelie dans le <placeName ref="#lieu_cimetiere_rognac" type="cimetiere">cimetiere de
+          <lb/>cette paroisse</placeName> <persName ref="#reynaud_marie_rose"><forename>Marie</forename> <forename>Rose</forename> <surname>Reynaud</surname></persName> fille de
+          <lb/><persName ref="#reynaud_joseph"><roleName><choice><abbr>Sr</abbr><expan>Sieur</expan></choice></roleName> <forename>Joseph</forename> <surname>Reynaud</surname> <roleName><choice><abbr>me</abbr><expan>maître</expan></choice> chirurgien</roleName></persName> âgée de <measure type="age" quantity="16" unit="month">seize
+          <lb/>mois</measure>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 5 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_26" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#goyran_joseph_job"><forename>Joseph</forename>
+          <lb/><surname>Goyran</surname>
+          <lb/><addName type="nick">dit Job</addName></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-26">vingt six septembre</date> est <choice><orig>decedé</orig><reg>décédé</reg></choice>
+          <lb/>du <rs type="cause-deces" key="peste">mal contagieux</rs> <persName ref="#goyran_joseph_job"><forename>Joseph</forename> <surname>Goyran</surname> <addName type="nick">Caballon</addName> <addName type="nick">dit
+          <lb/>Job</addName></persName> âgé d'environ <measure type="age" quantity="30" unit="year">trente ans</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans
+          <lb/>sa <placeName ref="#lieu_vigne_goyran" type="lieu-dit">vigne près du <choice><orig>puis</orig><reg>puits</reg></choice></placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 6 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_28" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#perin_jacques"><forename>Jacques</forename>
+          <lb/><surname>Perin</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-28">vingt huit septembre</date> est <choice><orig>dece<lb break="no"/>dé</orig><reg>décédé</reg></choice> du <rs type="cause-deces" key="peste">mal contagieux</rs> <persName ref="#perin_jacques"><forename>Jacques</forename> <surname>Perin</surname></persName> après avoir
+          <lb/>reçu les <rs type="rituel">sacremens de l'Eglise</rs> âgé d'environ
+          <lb/><measure type="age" quantity="45" unit="year">quarante cinq ans</measure>, et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans sa
+          <lb/><placeName ref="#lieu_vigne_perin" type="lieu-dit">vigne près du <choice><orig>puis</orig><reg>puits</reg></choice></placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 7 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_30_a" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Morte
+          <lb/><persName ref="#barbe_catherine"><forename>Catherine</forename>
+          <lb/><surname>Barbe</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-30">trente septembre</date> morte <persName ref="#barbe_catherine"><forename>Ca<lb break="no"/>therine</forename> <surname>Barbe</surname> <addName type="nick">dite Cucuronde</addName></persName> épouse de <persName ref="#leirand_joseph"><forename>Joseph</forename>
+          <lb/><surname>Leirand</surname> <addName type="nick">Camus</addName></persName> âgée de <measure type="age" quantity="55" unit="year"><choice><abbr>cinqte</abbr><expan>cinquante</expan></choice> cinq ans</measure> après avoir
+          <lb/>reçu les <rs type="rituel">sacremens de l'Eglise</rs> et a <choice><orig>eté</orig><reg>été</reg></choice> ensevelie dans
+          <lb/>la <placeName ref="#lieu_glaciere" type="lieu-dit">vigne au dessus de la <geogName type="glaciere">glaciere</geogName></placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 8 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_30_b" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#veran_antoine"><forename>Antoine</forename>
+          <lb/><surname>Veran</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an et jour que dessus est <choice><orig>decedé</orig><reg>décédé</reg></choice> du <rs type="cause-deces" key="peste">mal conta<lb break="no"/>gieux</rs> <persName ref="#veran_antoine"><forename>Antoine</forename> <surname>Veran</surname></persName> âgé de <measure type="age" quantity="50" unit="year"><choice><abbr>cinqte</abbr><expan>cinquante</expan></choice> ans</measure> après avoir
+          <lb/>reçu les <rs type="rituel">sacremens de l'Eglise</rs> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli
+          <lb/>dans le <placeName ref="#lieu_fauconniere" type="lieu-dit">ferrage allans a <settlement>Fauconniere</settlement></placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+      <!-- ACTE 9 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_10_02" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#goyran_esprit_andre"><forename>Esprit</forename>
+          <lb/><forename>André</forename>
+          <lb/><surname>Goyran</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-10-02">deux octobre</date> est <choice><orig>decedé</orig><reg>décédé</reg></choice> du
+          <lb/><rs type="cause-deces" key="peste">mal contagieux</rs> <persName ref="#goyran_esprit_andre"><forename>Esprit</forename> <forename>André</forename> <surname>Goyran</surname></persName> fils de <persName ref="#goyran_joseph_quiden"><forename>Joseph</forename> <addName type="nick">dit
+          <lb/>Quiden</addName></persName> âgé de <measure type="age" quantity="5.3" unit="year">cinq ans quatre mois</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans
+          <lb/>la <placeName ref="#lieu_jassels_goyrans" type="lieu-dit">terre de <persName ref="#thomassin_abbe"><roleName><choice><abbr>M</abbr><expan>Monsieur</expan></choice> l'abbé</roleName> de <surname>Thomassin</surname></persName> au dessus des
+          <lb/><geogName type="bergerie">Jassels</geogName> de <settlement>Goyrans</settlement></placeName>. <signed><persName ref="#cure_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
+
+    </body>
+  </text>
+</TEI>
